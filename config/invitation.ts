@@ -49,7 +49,7 @@ export interface ThemeColors {
 
 export const invitationConfig = {
   meta: {
-    title: 'Rangga & Amara - Wedding Invitation',
+    title: 'Didi & Anisa - Wedding Invitation',
     description: 'A luxury digital wedding invitation',
   },
 
@@ -64,9 +64,30 @@ export const invitationConfig = {
   },
 
   theme: {
-    defaultPreset: 'luxury',
+    defaultPreset: 'ocean',
     defaultTone: 'light',
     presets: {
+      ocean: {
+        label: 'Ocean Blue',
+        dark: {
+          navy: '#0F172A',      // Slate 900 (Deep Navy)
+          navyDark: '#020617',  // Slate 950 (Midnight)
+          gold: '#3B82F6',      // Blue 500 (Denim)
+          goldLight: '#93C5FD', // Blue 300 (Light Denim)
+          goldDark: '#1E40AF',  // Blue 800 (Deep Denim)
+          cream: '#F1F5F9',     // Slate 100 (Light Grey)
+          dark: '#020617',
+        } as ThemeColors,
+        light: {
+          navy: '#F1F5F9',      // Slate 100 (Light Grey Background)
+          navyDark: '#FFFFFF',  // White
+          gold: '#1E3A8A',      // Blue 900 (Navy Accent)
+          goldLight: '#3B82F6', // Blue 500 (Denim Accent)
+          goldDark: '#172554',  // Blue 950 (Deep Navy)
+          cream: '#0F172A',     // Slate 900 (Navy Text)
+          dark: '#FFFFFF',
+        } as ThemeColors,
+      },
       luxury: {
         label: 'Luxury Gold',
         dark: {
@@ -139,21 +160,25 @@ export const invitationConfig = {
 
   opening: {
     tagline: 'The Wedding of',
-    groomName: 'Rangga',
-    brideName: 'Amara',
+    groomName: 'Didi',
+    brideName: 'Anisa',
     andSymbol: '&',
-    dateLabel: '15 Agustus 2025',
+    dateLabel: 'Sabtu, 23 Mei 2026',
     openButtonLabel: 'Buka Undangan',
     footerHint: 'Dengan Penuh Cinta',
   },
 
   hero: {
     topLabel: 'The Wedding of',
-    groomName: 'Rangga',
-    brideName: 'Amara',
+    groomName: 'Didi Santoso',
+    brideName: 'Anisa Rahmawati',
+    groomPhoto: 'didik_santoso97',
+    groomInstagram: 'didik_santoso97',
+    bridePhoto: '',
+    brideInstagram: 'ann_rhmawati',
     andSymbol: '&',
-    dateLabel: 'Jumat, 15 Agustus 2025',
-    locationLabel: 'Jakarta, Indonesia',
+    dateLabel: 'Sabtu, 23 Mei 2026',
+    locationLabel: 'Magelang, Indonesia',
     scrollLabel: 'Scroll',
     backgroundImage:
       'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1920&q=80',
@@ -162,8 +187,8 @@ export const invitationConfig = {
   countdown: {
     sectionLabel: 'Menghitung Hari',
     title: 'Menuju Hari Bahagia',
-    targetDate: '2025-08-15T09:00:00',
-    weddingDateLabel: 'Jumat, 15 Agustus 2025',
+    targetDate: '2026-05-23T09:00:00',
+    weddingDateLabel: 'Sabtu, 23 Mei 2026',
     units: {
       days: 'Hari',
       hours: 'Jam',
@@ -177,39 +202,25 @@ export const invitationConfig = {
     title: 'Kisah Kita',
     entries: [
       {
-        year: '2019',
+        year: 'Januari 2026',
         title: 'Pertama Bertemu',
         description:
-          'Pertemuan tak terduga di sebuah kafe kecil di Jakarta Selatan. Satu senyum yang mengubah segalanya.',
-        emoji: '☕',
+          'Pertemuan kami berawal dari dikenalkan oleh adik tingkat di bulan Januari. Dari situ obrolan dimulai dari dm Instagram. Semua sudah tersusun rapi oleh sang pencipta, Sang maha pemilik hati. Karena kita tidak bisa memilih kepada siapa hati ini akan jatuh cinta. .',
+        emoji: '✨',
       },
       {
-        year: '2020',
-        title: 'Mulai Dekat',
+        year: 'April 2026',
+        title: 'Khitbah',
         description:
-          'Percakapan larut malam, pesan panjang yang tak berujung. Kami mulai menyadari betapa spesialnya satu sama lain.',
-        emoji: '💬',
-      },
-      {
-        year: '2021',
-        title: 'Kami Resmi Berpacaran',
-        description:
-          'Di bawah langit bintang pantai Bali, Rangga mengungkapkan perasaannya. Momen yang akan selalu kami kenang.',
-        emoji: '❤️',
-      },
-      {
-        year: '2024',
-        title: 'Lamaran',
-        description:
-          'Dengan cincin keluarga berusia tiga generasi, Rangga berlutut dan bertanya pertanyaan terpenting dalam hidupnya.',
+          'Katanya cinta dapat tumbuh bersama... Setelah 3 bulan berkenalan. Akhirnya mempelai pria datang bersama keluarganya mengutarakan niat serius untuk menuju ikatan yang di ridhai allah. Tepat pada bulan ke 4 yaitu 10 april 2026 kita di pertemukan untuk melaksanakan khitbah dengan khidmad dan sederhana. .',
         emoji: '💍',
       },
       {
-        year: '2025',
-        title: 'Menuju Pernikahan',
+        year: 'MEi 2026',
+        title: 'Menikah',
         description:
-          'Kini kami siap melangkah bersama dalam ikatan suci pernikahan. Terima kasih telah menjadi bagian dari perjalanan kami.',
-        emoji: '✨',
+          'Kini kami adalah sepasang insan dengan penuh rasa syukur dan bahagia. Kami percaya bukan karena bertemu lalu berjodoh, namun karena jodoh kami di pertemukan. Kami memutuskan untuk melabuhkan layar bersama,menempuh hidup baru yang akan kita laksanakan pada 23 Mei 2026. Sebagaimana yang di katakan ali bin Abi thalib "apa yang menjadi takdirmu akan menemukan jalan untuk menemukan mu".',
+        emoji: '❤️',
       },
     ] as StoryEntry[],
   },
@@ -223,23 +234,23 @@ export const invitationConfig = {
         icon: '🕌',
         title: 'Akad Nikah',
         subtitle: 'Prosesi pernikahan islami',
-        date: 'Jumat, 15 Agustus 2025',
-        time: '08.00 - 10.00 WIB',
-        venue: 'Masjid Istiqlal',
-        address: 'Jl. Taman Wijaya Kusuma, Gambir, Jakarta Pusat',
+        date: 'Sabtu, 23 Mei 2026',
+        time: '09.00 - 10.00 WIB',
+        venue: 'Rumah Mempelai Wanita',
+        address: 'srowol 02/06, Progowati, Mungkid, Magelang',
         calendarLink:
-          'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Rangga+%26+Amara&dates=20250815T010000Z/20250815T030000Z&details=Akad+Nikah&location=Masjid+Istiqlal,+Jakarta',
+          'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Didi+%26+Anisa&dates=20250815T010000Z/20250815T030000Z&details=Akad+Nikah&location=Masjid+Istiqlal,+Jakarta',
       },
       {
         icon: '🥂',
         title: 'Resepsi Pernikahan',
         subtitle: 'Perayaan bersama keluarga & sahabat',
-        date: 'Jumat, 15 Agustus 2025',
-        time: '18.00 - 21.00 WIB',
-        venue: 'The Ritz-Carlton Pacific Place',
-        address: 'Jl. Jenderal Sudirman Kav. 52-53, SCBD, Jakarta Selatan',
+        date: 'Sabtu, 23 Mei 2026',
+        time: '12.30 - selesai',
+        venue: 'Rumah Mempelai Wanita',
+        address: 'srowol 02/06, Progowati, Mungkid, Magelang',
         calendarLink:
-          'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Rangga+%26+Amara&dates=20250815T110000Z/20250815T140000Z&details=Resepsi+Pernikahan&location=The+Ritz-Carlton+Pacific+Place,+Jakarta',
+          'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Didi+%26+Anisa&dates=20250815T110000Z/20250815T140000Z&details=Resepsi+Pernikahan&location=The+Ritz-Carlton+Pacific+Place,+Jakarta',
       },
     ] as EventItem[],
   },
@@ -341,7 +352,7 @@ export const invitationConfig = {
   },
 
   footer: {
-    namesLabel: 'Rangga & Amara',
+    namesLabel: 'Didi & Anisa',
     subtitle: 'Together Forever - 2025',
     credit: 'Made with love - Luxury Wedding Invitation',
   },

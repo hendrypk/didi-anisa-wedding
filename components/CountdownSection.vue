@@ -1,60 +1,55 @@
 <template>
-  <section id="countdown" class="relative py-24 md:py-32 overflow-hidden" style="background-color: var(--bg-dark)">
-    <!-- Background ornament -->
-    <div class="absolute inset-0 pointer-events-none overflow-hidden">
-      <div
-        class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-      <div
-        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-    </div>
+  <section id="countdown" class="relative py-20 md:py-28 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6">
+      
+      <div 
+        class="relative overflow-hidden bg-white border border-gold/20 rounded-3xl p-10 md:p-20 shadow-2xl backdrop-blur-md reveal"
+        style="box-shadow: 0 0 50px -12px rgba(197, 163, 88, 0.1);"
+      >
+        <div class="absolute top-0 left-0 w-32 h-32 opacity-20 pointer-events-none">
+          <div class="absolute top-8 left-8 w-px h-16 bg-gold" />
+          <div class="absolute top-8 left-8 w-16 h-px bg-gold" />
+        </div>
+        <div class="absolute bottom-0 right-0 w-32 h-32 opacity-20 pointer-events-none rotate-180">
+          <div class="absolute top-8 left-8 w-px h-16 bg-gold" />
+          <div class="absolute top-8 left-8 w-16 h-px bg-gold" />
+        </div>
 
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <!-- Section label -->
-      <p class="font-sans text-gold/70 text-xs tracking-[0.5em] uppercase mb-4 reveal" ref="labelRef">
-        {{ invitation.countdown.sectionLabel }}
-      </p>
+        <div class="relative z-10 text-center">
+          <p class="font-sans text-gold/70 text-[10px] md:text-xs tracking-[0.5em] uppercase mb-4">
+            {{ invitation.countdown.sectionLabel }}
+          </p>
 
-      <!-- Title -->
-      <h2 class="font-serif text-4xl md:text-5xl text-cream mb-3 reveal" ref="titleRef">
-        {{ invitation.countdown.title }}
-      </h2>
+          <h2 class="font-serif text-3xl md:text-5xl text-cream mb-10 leading-tight">
+            {{ invitation.countdown.title }}
+          </h2>
 
-      <div class="gold-divider max-w-xs mx-auto mb-12" />
+          <div class="grid grid-cols-4 gap-3 md:gap-6 max-w-2xl mx-auto">
+            <div v-for="unit in countdownUnits" :key="unit.label" class="flex flex-col items-center">
+              
+              <div class="w-full bg-gold/10 border border-gold/10 rounded-xl py-4 md:py-8 backdrop-blur-sm">
+                <span class="block font-serif text-2xl md:text-5xl text-gold font-light tracking-tighter">
+                  {{ String(unit.value).padStart(2, '0') }}
+                </span>
+                <p class="font-sans text-[8px] md:text-[10px] text-cream/40 uppercase tracking-[0.2em] mt-2">
+                  {{ unit.label }}
+                </p>
+              </div>
 
-      <!-- Countdown Grid -->
-      <div class="grid grid-cols-4 gap-4 md:gap-8 max-w-2xl mx-auto">
-        <div v-for="unit in countdownUnits" :key="unit.label" class="flex flex-col items-center reveal">
-          <!-- Number box -->
-          <div class="relative w-full aspect-square max-w-[100px] mx-auto flex items-center justify-center mb-3 rounded"
-            style="
-              background: linear-gradient(135deg, var(--gold-08) 0%, rgb(var(--color-gold) / 0.03) 100%);
-              border: 1px solid var(--gold-25);
-            ">
-            <!-- Corner accents -->
-            <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-gold/50" />
-            <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-gold/50" />
-            <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-gold/50" />
-            <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-gold/50" />
-
-            <span class="font-serif text-3xl md:text-4xl gold-shimmer font-bold">
-              {{ String(unit.value).padStart(2, '0') }}
-            </span>
+            </div>
           </div>
 
-          <p class="font-sans text-cream/50 text-xs tracking-[0.25em] uppercase">
-            {{ unit.label }}
-          </p>
+          <div class="mt-12 pt-8">
+            <p class="font-sans text-cream/40 text-xs md:text-sm tracking-[0.2em]">
+              {{ invitation.countdown.weddingDateLabel }}
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Wedding date reminder -->
-      <p class="font-sans text-cream/40 text-sm mt-12 tracking-wider">
-        {{ invitation.countdown.weddingDateLabel }}
-      </p>
     </div>
   </section>
 </template>
-
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 

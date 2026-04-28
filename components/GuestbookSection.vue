@@ -40,28 +40,29 @@
       </div>
 
       <!-- Messages list -->
-      <div class="space-y-4">
-        <TransitionGroup name="message-list">
-          <div v-for="msg in messages" :key="msg.id" class="p-5 reveal"
-            style="background: rgba(255,255,255,0.03); border: 1px solid var(--gold-10); border-left: 2px solid var(--gold-40);">
-            <div class="flex items-start justify-between mb-2">
-              <p class="font-serif text-gold text-base">{{ msg.name }}</p>
-              <p class="font-sans text-cream/30 text-xs">{{ msg.date }}</p>
-            </div>
-            <p class="font-sans text-cream/70 text-sm leading-relaxed">{{ msg.message }}</p>
-          </div>
-        </TransitionGroup>
-
-        <p v-if="messages.length === 0" class="text-center font-sans text-cream/30 text-sm py-8">
-          {{ invitation.guestbook.emptyState }} ✦
-        </p>
+<div class="space-y-4">
+  <TransitionGroup name="message-list">
+    <div 
+      v-for="msg in messages" 
+      :key="msg.id" 
+      class="p-5 reveal"
+      :class="{ 'visible': msg.isNew }" 
+      style="background: rgba(255,255,255,0.03); border: 1px solid var(--gold-10); border-left: 2px solid var(--gold-40);"
+    >
+      <div class="flex items-start justify-between mb-2">
+        <p class="font-serif text-gold text-base">{{ msg.name }}</p>
+        <p class="font-sans text-cream/30 text-xs">{{ msg.date }}</p>
       </div>
+      <p class="font-sans text-cream/70 text-sm leading-relaxed">{{ msg.message }}</p>
+    </div>
+  </TransitionGroup>
+</div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { onMounted, nextTick, reactive, ref } from 'vue'
 
 import { useInvitationConfig } from '../composables/useInvitationConfig'
 
@@ -85,12 +86,14 @@ const messages = ref<GuestMessage[]>([])
 const STORAGE_KEY = invitation.guestbook.storageKey
 
 function loadMessages() {
-  if (import.meta.client) {
+if (typeof window !== 'undefined') {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (stored) messages.value = JSON.parse(stored)
-    } catch { }
-  }
+    } catch (e) {
+      console.error("Gagal load:", e)
+    }
+}
 }
 
 function saveMessages() {
@@ -99,11 +102,13 @@ function saveMessages() {
   }
 }
 
+// GuestbookSection.vue
+
 async function submitMessage() {
   if (!form.name.trim() || !form.message.trim()) return
 
   submitting.value = true
-  await new Promise((r) => setTimeout(r, 600))
+  await new Promise((r) => setTimeout(r, 800))
 
   const msg: GuestMessage = {
     id: Date.now().toString(),
@@ -115,6 +120,15 @@ async function submitMessage() {
   messages.value.unshift(msg)
   saveMessages()
 
+  await nextTick()
+
+  // PERBAIKAN DI SINI: Targetkan hanya .reveal yang ada di dalam list pesan
+  // Kita cari container pesan '.space-y-4' lalu ambil .reveal pertama di dalamnya
+  const newMessageEntry = document.querySelector('.space-y-4 .reveal')
+  if (newMessageEntry) {
+    newMessageEntry.classList.add('visible')
+  }
+
   form.name = ''
   form.message = ''
   submitting.value = false
@@ -123,21 +137,50 @@ async function submitMessage() {
 onMounted(() => {
   loadMessages()
 
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
-    { threshold: 0.1 }
-  )
-  document.querySelectorAll('#guestbook .reveal').forEach((el) => observer.observe(el))
+  // Berikan jeda 200ms biar Nuxt tenang dulu setelah hydration
+  setTimeout(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible')
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+
+    document.querySelectorAll('#guestbook .reveal').forEach((el) => {
+      observer.observe(el)
+    })
+  }, 200)
 })
 </script>
 
 <style scoped>
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Biar transisi antar list pesan lebih smooth saat unshift */
+.message-list-move {
+  transition: transform 0.5s ease;
+}
+
 .message-list-enter-active {
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.5s ease-out;
 }
 
 .message-list-enter-from {
   opacity: 0;
-  transform: translateY(-20px);
+  transform: translateY(-30px);
 }
 </style>

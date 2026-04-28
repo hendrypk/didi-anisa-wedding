@@ -74,7 +74,7 @@
 
       <!-- Open Button -->
       <button
-        class="btn-gold px-10 py-3 text-sm tracking-[0.2em] uppercase font-sans font-semibold opacity-0 rounded-none"
+        class="btn-gold px-10 py-3 text-sm tracking-[0.2em] uppercase font-sans font-semibold opacity-0 rounded-"
         :class="{ 'animate-fade-up': showContent }" style="animation-delay: 1.5s; animation-fill-mode: forwards;"
         @click="openInvitation">
         {{ invitation.opening.openButtonLabel }}

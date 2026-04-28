@@ -12,19 +12,19 @@
     <!-- Expanded State -->
     <div v-else class="flex flex-col items-end gap-2">
       <!-- Tooltip -->
-      <Transition name="tooltip">
+      <!-- <Transition name="tooltip">
         <div v-if="showTooltip"
           class="font-sans text-xs text-cream/80 bg-navy-dark border border-gold/20 px-3 py-1.5 rounded pointer-events-none">
           {{ hasAudioFile ? (isPlaying ? invitation.music.activeTooltip : invitation.music.playTooltip) :
             invitation.music.missingFileTooltip }}
         </div>
-      </Transition>
+      </Transition> -->
 
       <!-- Controls -->
       <div class="flex items-center gap-2">
         <!-- Player button -->
         <button
-          class="relative w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110"
+          class="relative w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110"
           :class="!hasAudioFile ? 'opacity-60 cursor-not-allowed hover:scale-100' : ''" :disabled="!hasAudioFile"
           :style="isPlaying
             ? 'background: linear-gradient(135deg, var(--text-gold), rgb(var(--color-gold-dark))); box-shadow: 0 0 20px var(--gold-40);'
@@ -42,11 +42,11 @@
         </button>
 
         <!-- Minimize button -->
-        <button title="Minimize Music Player"
+        <!-- <button title="Minimize Music Player"
           class="w-10 h-10 rounded-full flex items-center justify-center text-lg hover:scale-110 transition-all duration-300 bg-gold/10 border border-gold/35 text-gold hover:text-gold-light"
           @click="playerMinimized = true">
           −
-        </button>
+        </button> -->
       </div>
     </div>
   </div>

@@ -1,189 +1,113 @@
 <template>
-  <div>
-    <!-- Opening Animation Overlay -->
+  <div :style="themeStyles">
     <Transition name="opening">
-      <OpeningAnimation v-if="!opened" @opened="handleOpened" @start-music="handleStartMusic" />
+      <OpeningAnimation 
+        v-if="!opened" 
+        @opened="handleOpened" 
+        @start-music="handleStartMusic" 
+      />
     </Transition>
 
-    <MusicPlayer :auto-play-key="musicAutoPlayKey" :visible="opened" />
-
-    <!-- Main Invitation Content -->
-    <div v-if="opened" class="relative">
-      <div
-        class="fixed left-4 bottom-6 z-40 bg-navy-dark/85 border border-gold/30 p-3 backdrop-blur-sm transition-all duration-300">
-        <!-- Minimized State -->
-        <div v-if="themeMinimized" class="flex items-center justify-center gap-2">
-          <button title="Expand Theme" class="p-2 text-lg hover:text-gold transition-colors text-gold/70"
-            @click="themeMinimized = false">
-            ⚙️
-          </button>
+    <template v-if="opened">
+      <MusicPlayer :auto-play-key="musicAutoPlayKey" :visible="true" />
+      <FloatingNav :sections="invitation.navigation.sections" />
+      
+      <!-- <div class="fixed left-4 bottom-6 z-40 bg-navy-dark/85 border border-gold/30 p-3 backdrop-blur-sm transition-all">
+        <div v-if="themeMinimized">
+          <button @click="themeMinimized = false" class="p-2 text-gold/70 hover:text-gold">⚙️</button>
         </div>
-
-        <!-- Expanded State -->
-        <div v-else>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <p class="font-sans text-[10px] tracking-[0.2em] uppercase text-cream/60">Theme</p>
-            <button title="Minimize Theme" class="p-1 text-lg hover:text-gold transition-colors text-gold/70"
-              @click="themeMinimized = true">
-              −
-            </button>
+        <div v-else class="flex flex-col gap-2">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] text-cream/60 tracking-widest uppercase">Theme</span>
+            <button @click="themeMinimized = true" class="text-gold/70 text-lg">−</button>
           </div>
-          <div class="flex items-center gap-2 mb-2">
-            <select v-model="selectedPreset" class="luxury-input text-xs px-2 py-1 min-w-[130px]"
-              @change="persistThemeSetting">
-              <option v-for="preset in presetOptions" :key="preset.id" :value="preset.id"
-                class="bg-navy-dark text-cream">
-                {{ preset.label }}
+          <div class="flex items-center gap-2">
+            <select v-model="selectedPreset" @change="persistTheme" class="luxury-input text-xs px-2 py-1">
+              <option v-for="(p, id) in invitation.theme.presets" :key="id" :value="id">
+                {{ p.label }}
               </option>
             </select>
-            <button
-              class="px-2.5 py-1 text-[10px] tracking-wider uppercase border border-gold/35 text-gold hover:bg-gold/10 transition-colors"
-              @click="toggleTone">
-              {{ selectedTone === 'dark' ? 'Gelap' : 'Cerah' }}
+            <button @click="toggleTone" class="border border-gold/30 text-gold text-[10px] px-2 py-1 uppercase">
+              {{ selectedTone === 'dark' ? 'Dark' : 'Light' }}
             </button>
           </div>
         </div>
-      </div>
-      <FloatingNav :sections="invitation.navigation.sections" />
+      </div> -->
+
       <NuxtPage />
-    </div>
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import { useInvitationConfig } from './composables/useInvitationConfig'
+
 import { useHead } from 'nuxt/app'
 import { computed, onMounted, ref, watch } from 'vue'
 
-import { useInvitationConfig } from './composables/useInvitationConfig'
 
 const invitation = useInvitationConfig()
 const opened = ref(false)
 const musicAutoPlayKey = ref(0)
 const themeMinimized = ref(true)
 
-type ThemeTone = 'dark' | 'light'
-type ThemePresetId = keyof typeof invitation.theme.presets
+// Theme Logic
+const selectedPreset = ref(invitation.theme.defaultPreset)
+const selectedTone = ref('light') // Standar undangan biasanya Light di awal
 
-const selectedPreset = ref<ThemePresetId>(invitation.theme.defaultPreset as ThemePresetId)
-const selectedTone = ref<ThemeTone>(invitation.theme.defaultTone as ThemeTone)
-
-const presetOptions = computed(() =>
-  Object.entries(invitation.theme.presets).map(([id, value]) => ({
-    id: id as ThemePresetId,
-    label: value.label,
-  }))
-)
-
-const activeThemeColors = computed(() =>
-  invitation.theme.presets[selectedPreset.value]?.[selectedTone.value]
-  || invitation.theme.presets[invitation.theme.defaultPreset as ThemePresetId][invitation.theme.defaultTone as ThemeTone]
-)
-
-function persistThemeSetting() {
-  if (!import.meta.client) return
-  localStorage.setItem('themePreset', selectedPreset.value)
-  localStorage.setItem('themeTone', selectedTone.value)
-}
-
-function toggleTone() {
+const handleOpened = () => opened.value = true
+const handleStartMusic = () => musicAutoPlayKey.value++
+const toggleTone = () => {
   selectedTone.value = selectedTone.value === 'dark' ? 'light' : 'dark'
-  persistThemeSetting()
+  persistTheme()
 }
 
-onMounted(() => {
-  if (!import.meta.client) return
-
-  const storedThemeMinimized = localStorage.getItem('themeMinimized')
-  if (storedThemeMinimized !== null) {
-    themeMinimized.value = storedThemeMinimized === 'true'
+const persistTheme = () => {
+  if (process.client) {
+    localStorage.setItem('themePreset', selectedPreset.value)
+    localStorage.setItem('themeTone', selectedTone.value)
   }
+}
 
-  const storedPreset = localStorage.getItem('themePreset') as ThemePresetId | null
-
-  if (storedPreset && invitation.theme.presets[storedPreset]) {
-    selectedPreset.value = storedPreset
-  }
-
-  // Always start in light tone on initial load.
-  selectedTone.value = 'light'
-  localStorage.setItem('themeTone', 'light')
-})
-
-watch(
-  () => themeMinimized.value,
-  (next) => {
-    if (!import.meta.client) return
-    localStorage.setItem('themeMinimized', next ? 'true' : 'false')
-  }
-)
-
-function hexToRgbTriplet(hex: string) {
-  const normalized = hex.replace('#', '')
-  const r = parseInt(normalized.slice(0, 2), 16)
-  const g = parseInt(normalized.slice(2, 4), 16)
-  const b = parseInt(normalized.slice(4, 6), 16)
+// Helpers for CSS Variables
+const hexToRgb = (hex: string) => {
+  const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16)
   return `${r} ${g} ${b}`
 }
 
-const themeCssVars = computed(() => {
-  const colors = activeThemeColors.value
-  return [
-    ':root {',
-    `  --color-navy: ${hexToRgbTriplet(colors.navy)};`,
-    `  --color-navy-dark: ${hexToRgbTriplet(colors.navyDark)};`,
-    `  --color-gold: ${hexToRgbTriplet(colors.gold)};`,
-    `  --color-gold-light: ${hexToRgbTriplet(colors.goldLight)};`,
-    `  --color-gold-dark: ${hexToRgbTriplet(colors.goldDark)};`,
-    `  --color-cream: ${hexToRgbTriplet(colors.cream)};`,
-    '  --bg-dark: rgb(var(--color-navy-dark));',
-    '  --bg-navy: rgb(var(--color-navy));',
-    '  --text-gold: rgb(var(--color-gold));',
-    '  --text-gold-light: rgb(var(--color-gold-light));',
-    '  --text-cream: rgb(var(--color-cream));',
-    '  --gold-05: rgb(var(--color-gold) / 0.05);',
-    '  --gold-06: rgb(var(--color-gold) / 0.06);',
-    '  --gold-08: rgb(var(--color-gold) / 0.08);',
-    '  --gold-10: rgb(var(--color-gold) / 0.1);',
-    '  --gold-15: rgb(var(--color-gold) / 0.15);',
-    '  --gold-20: rgb(var(--color-gold) / 0.2);',
-    '  --gold-25: rgb(var(--color-gold) / 0.25);',
-    '  --gold-30: rgb(var(--color-gold) / 0.3);',
-    '  --gold-35: rgb(var(--color-gold) / 0.35);',
-    '  --gold-40: rgb(var(--color-gold) / 0.4);',
-    '  --gold-50: rgb(var(--color-gold) / 0.5);',
-    '  --gold-60: rgb(var(--color-gold) / 0.6);',
-    '  --navy-80: rgb(var(--color-navy) / 0.8);',
-    '  --navy-90: rgb(var(--color-navy) / 0.9);',
-    '  --navy-dark-90: rgb(var(--color-navy-dark) / 0.9);',
-    '  --navy-dark-95: rgb(var(--color-navy-dark) / 0.95);',
-    '  --cream-50: rgb(var(--color-cream) / 0.5);',
-    `  --font-serif: ${invitation.theme.fonts.serif};`,
-    `  --font-sans: ${invitation.theme.fonts.sans};`,
-    '}',
-  ].join('\n')
+const themeStyles = computed(() => {
+  const colors = invitation.theme.presets[selectedPreset.value]?.[selectedTone.value] || invitation.theme.presets.classic.light
+  return {
+    '--color-navy': hexToRgb(colors.navy),
+    '--color-navy-dark': hexToRgb(colors.navyDark),
+    '--color-gold': hexToRgb(colors.gold),
+    '--color-gold-light': hexToRgb(colors.goldLight),
+    '--color-gold-dark': hexToRgb(colors.goldDark),
+    '--color-cream': hexToRgb(colors.cream),
+    '--font-serif': invitation.theme.fonts.serif,
+    '--font-sans': invitation.theme.fonts.sans,
+  }
 })
 
 useHead({
   title: invitation.meta.title,
-  meta: [{ name: 'description', content: invitation.meta.description }],
-  style: [{ innerHTML: themeCssVars }],
+  meta: [{ name: 'description', content: invitation.meta.description }]
 })
 
-function handleOpened() {
-  opened.value = true
-}
-
-function handleStartMusic() {
-  musicAutoPlayKey.value += 1
-}
+onMounted(() => {
+  if (process.client) {
+    const p = localStorage.getItem('themePreset'); if (p) selectedPreset.value = p
+    const t = localStorage.getItem('themeTone'); if (t) selectedTone.value = t
+  }
+})
 </script>
 
 <style>
-.opening-leave-active {
-  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+:root {
+  --bg-dark: rgb(var(--color-navy-dark));
+  --text-gold: rgb(var(--color-gold));
+  --text-cream: rgb(var(--color-cream));
 }
-
-.opening-leave-to {
-  opacity: 0;
-}
+.opening-leave-active { transition: opacity 0.8s ease; }
+.opening-leave-to { opacity: 0; }
 </style>
